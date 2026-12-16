@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="447" height="733" viewBox="0 0 447 733" role="img" aria-labelledby="title description">
+  <title id="title">Transformer prefill and decoding with a KV cache workflow from prompt tokens to generated text</title>
+  <desc id="description">prompt tokens → prefill: all positions in parallel (compute-bound, fills KV cache). prefill: all positions in parallel (compute-bound, fills KV cache) → KV cache K,V per layer. prefill: all positions in parallel (compute-bound, fills KV cache) → first token. first token → decode loop: one token/step (memory-bound, reads cache). KV cache K,V per layer → decode loop: one token/step (memory-bound, reads cache). decode loop: one token/step (memory-bound, reads cache) → KV cache K,V per layer (append new K,V). decode loop: one token/step (memory-bound, reads cache) → generated text.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+  </defs>
+  <rect x="1" y="1" width="445" height="731" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M210.5,68.18 C210.5,78.06 210.5,89.32 210.5,100.73" class="edge-bg"/><path d="M210.5,68.18 C210.5,78.06 210.5,89.32 210.5,100.73" class="edge"/><polygon class="arrow" points="214.1,100.4 210.5,110.7 206.89,100.4"/></g>
+    <g class="gray"><path d="M168.25,237.23 C160.07,248.9 151.59,260.99 143.7,272.24" class="edge-bg"/><path d="M168.25,237.23 C160.07,248.9 151.59,260.99 143.7,272.24" class="edge"/><polygon class="arrow" points="146.86,274.01 137.99,280.37 140.95,269.87"/></g>
+    <g class="gray"><path d="M253.17,237.23 C262.43,250.31 272.08,263.93 280.83,276.28" class="edge-bg"/><path d="M253.17,237.23 C262.43,250.31 272.08,263.93 280.83,276.28" class="edge"/><polygon class="arrow" points="283.62,273.99 286.63,284.48 277.74,278.15"/></g>
+    <g class="gray"><path d="M309.79,356.31 C306.67,376.77 299.94,402.49 285.5,421 281.9,425.61 277.96,430.01 273.77,434.2" class="edge-bg"/><path d="M309.79,356.31 C306.67,376.77 299.94,402.49 285.5,421 281.9,425.61 277.96,430.01 273.77,434.2" class="edge"/><polygon class="arrow" points="276.47,436.61 266.45,440.93 271.59,431.31"/></g>
+    <g class="gray"><path d="M107.13,360.47 C106.67,378.83 107.15,401.2 110.5,421 111.02,424.04 111.63,427.13 112.31,430.23" class="edge-bg"/><path d="M107.13,360.47 C106.67,378.83 107.15,401.2 110.5,421 111.02,424.04 111.63,427.13 112.31,430.23" class="edge"/><polygon class="arrow" points="115.75,429.14 114.79,440.01 108.77,430.91"/></g>
+    <g class="gray"><path d="M128.86,443.82 C125.24,421.22 121.16,395.75 117.68,374.05" class="edge-bg"/><path d="M128.86,443.82 C125.24,421.22 121.16,395.75 117.68,374.05" class="edge"/><polygon class="arrow" points="114.13,374.69 116.06,363.95 121.25,373.55"/></g>
+    <g class="gray"><path d="M138.5,566.18 C138.5,577.06 138.5,588.26 138.5,598.71" class="edge-bg"/><path d="M138.5,566.18 C138.5,577.06 138.5,588.26 138.5,598.71" class="edge"/><polygon class="arrow" points="142.1,598.62 138.5,608.92 134.89,598.62"/></g>
+    <g class="ink"><rect class="node" x="108" y="0" width="205" height="68" rx="14"/><circle class="well" cx="139" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(125.8,20.8) scale(.55)"/><text x="231.5" y="40" class="main">prompt tokens</text></g>
+    <g class="green"><rect class="node" x="64" y="114.99" width="293" height="122" rx="14"/><circle class="well" cx="95" cy="175.99" r="20"/><use xlink:href="#i-db" transform="translate(81.8,162.79) scale(.55)"/><text x="231.5" y="147.49" class="main">prefill: all positions in</text><text x="231.5" y="170.49" class="main">parallel</text><text x="231.5" y="193.49" class="sub">(compute-bound, fills KV</text><text x="231.5" y="216.49" class="sub">cache)</text></g>
+    <g class="green"><rect class="node" x="16.5" y="283.99" width="186" height="76" rx="14"/><circle class="well" cx="47.5" cy="321.99" r="20"/><use xlink:href="#i-db" transform="translate(34.3,308.79) scale(.55)"/><text x="130.5" y="316.49" class="main">KV cache</text><text x="130.5" y="339.49" class="sub">K,V per layer</text></g>
+    <g class="green"><rect class="node" x="230" y="287.99" width="165" height="68" rx="14"/><circle class="well" cx="261" cy="321.99" r="20"/><use xlink:href="#i-grid" transform="translate(247.8,308.79) scale(.55)"/><text x="333.5" y="327.99" class="main">first token</text></g>
+    <g class="green"><rect class="node" x="0" y="443.99" width="277" height="122" rx="14"/><circle class="well" cx="31" cy="504.99" r="20"/><use xlink:href="#i-db" transform="translate(17.8,491.79) scale(.55)"/><text x="159.5" y="476.49" class="main">decode loop: one</text><text x="159.5" y="499.49" class="main">token/step</text><text x="159.5" y="522.49" class="sub">(memory-bound, reads</text><text x="159.5" y="545.49" class="sub">cache)</text></g>
+    <g class="ink"><rect class="node" x="36.5" y="612.99" width="204" height="68" rx="14"/><circle class="well" cx="67.5" cy="646.99" r="20"/><use xlink:href="#i-pen" transform="translate(54.3,633.79) scale(.55)"/><text x="159.5" y="652.99" class="main">generated text</text></g>
+    <g class="gray"><rect class="pill" x="128.87" y="387" width="147" height="30" rx="10"/><text x="202.37" y="407.6" class="badge">append new K,V</text></g>
+  </g>
+</svg>
